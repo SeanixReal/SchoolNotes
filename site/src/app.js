@@ -1,5 +1,6 @@
 import { sections, rules, quiz, searchEntries } from './content.js';
 import { subjects } from './catalog.js';
+import { mountLogic } from './logic/controller.js';
 import { closedLoop, formatNumber, quizResult } from './models.js';
 import { simpleDiagram, ruleDiagram, lectureDiagram, lectureSteps, superpositionDiagram } from './diagrams.js';
 
@@ -37,6 +38,8 @@ function readSaved() {
       completed:Array.isArray(saved.completed)?saved.completed.filter(id=>sections.some(s=>s.id===id)):[],
       bookmark:saved.bookmark===true,
       notes:typeof saved.notes==='string'?saved.notes:'',
+      logicNotes:typeof saved.logicNotes==='string'?saved.logicNotes:'',
+      logicBookmark:saved.logicBookmark===true,
       answers: Object.fromEntries(quiz.filter(q=>Number.isInteger(saved.answers?.[q.id])&&saved.answers[q.id]>=0&&saved.answers[q.id]<q.choices.length).map(q=>[q.id,saved.answers[q.id]])),
       best:Number.isFinite(saved.best)?Math.max(0,Math.min(100,saved.best)):0,
       lab: saved.lab==='lecture'?'lecture':'simple',
@@ -44,44 +47,57 @@ function readSaved() {
       lectureStep:Number.isInteger(saved.lectureStep)?Math.max(0,Math.min(6,saved.lectureStep)):0,
       theme:saved.theme==='light'?'light':'dark',
     };
-  } catch { persistent=false; return {completed:[],bookmark:false,notes:'',answers:{},best:0,lab:'simple',simpleStep:0,lectureStep:0,theme:'dark'}; }
+  } catch { persistent=false; return {completed:[],bookmark:false,notes:'',logicNotes:'',logicBookmark:false,answers:{},best:0,lab:'simple',simpleStep:0,lectureStep:0,theme:'dark'}; }
 }
 const state={...readSaved(),hero:0,qIndex:0,selection:null,showResults:false,g:3,h:.5,sign:'negative'};
-let route={view:'lesson',part:''};
+let route={view:'subjects',part:''};
 let toastTimer;
 function toast(message) { const element=$('#toast'); element.textContent=message; element.classList.add('visible'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>element.classList.remove('visible'),3500); }
-function save() { try { const {completed,bookmark,notes,answers,best,lab,simpleStep,lectureStep,theme}=state; localStorage.setItem('schoolnotes:v1',JSON.stringify({completed,bookmark,notes,answers,best,lab,simpleStep,lectureStep,theme})); persistent=true; return true; } catch { persistent=false; return false; } }
+function save() { try { const {completed,bookmark,notes,logicNotes,logicBookmark,answers,best,lab,simpleStep,lectureStep,theme}=state; localStorage.setItem('schoolnotes:v1',JSON.stringify({completed,bookmark,notes,logicNotes,logicBookmark,answers,best,lab,simpleStep,lectureStep,theme})); persistent=true; return true; } catch { persistent=false; return false; } }
 function currentRoute() {
-  const [view='lesson',part='']=location.hash.replace(/^#\/?/,'').split('/');
-  return {view:view||'lesson',part};
+  const [view='subjects',part='']=location.hash.replace(/^#\/?/,'').split('/');
+  return {view:view||'subjects',part};
 }
 function nav(target) { if(location.hash===`#${target}`) render(); else location.hash=target; }
 function link(target,label,extra='') {return `<a href="#${target}" ${extra}>${label}</a>`;}
 
+const logicModes=[['explorer','network','K-map explorer'],['review','book','Review notes'],['practice','quiz','Mock quiz'],['truth-tables','grid','Truth tables'],['paper','note','Paper guide']];
+function subjectId() {
+  if(route.view==='logic'||(['subject','notes'].includes(route.view)&&route.part==='logic-circuit-design'))return 'logic-circuit-design';
+  return 'feedback-control';
+}
 function sidebar() {
   const complete=state.completed.length;
+  const logic=subjectId()==='logic-circuit-design';
+  const contextual=!['subjects','about'].includes(route.view);
   return `<div class="menu-backdrop" data-action="close-menu"></div><aside class="sidebar" id="sidebar" aria-label="Study navigation">
     <a class="brand" href="#subjects">${icon('book','brand-mark')}<span>SchoolNotes<span class="brand-dot">.</span></span></a>
     <p class="rail-caption">Your learning space</p>
     ${link('subjects',`${icon('grid')}<span>All subjects</span>`,`class="rail-link ${route.view==='subjects'?'active':''}"`)}
-    ${subjects.map(subject=>link(`subject/${subject.id}`,`${icon(subject.icon)}<span>${subject.title}</span>${icon('chevron','chevron')}`,`class="rail-link ${['lesson','lab','quiz','reference','subject'].includes(route.view)?'active':''}"`)).join('')}
-    <div class="course-lesson">${link('lesson','<span class="tiny-dot"></span>Block diagram reduction')}</div>
-    <p class="rail-caption">In this lesson</p>
-    <nav class="lesson-nav" aria-label="Lesson sections">${sections.map((section,index)=>link(`lesson/${section.id}`,`<span class="step-number ${state.completed.includes(section.id)?'done':''}">${state.completed.includes(section.id)?icon('check'):String(index+1).padStart(2,'0')}</span><span>${section.label}</span>`,`class="${route.part===section.id?'active':''}"`)).join('')}</nav>
+    ${subjects.map(subject=>{
+      const active=contextual&&subject.id===subjectId();
+      return link(`subject/${subject.id}`,`${icon(subject.icon)}<span>${subject.title}</span>${icon('chevron','chevron')}`,`class="rail-link ${active?'active':''}"`)+(active?`<div class="course-lesson">${link(subject.lessons[0].route,`<span class="tiny-dot"></span>${subject.lessons[0].title}`)}</div>`:'');
+    }).join('')}
+    ${contextual?`<p class="rail-caption">${logic?'Study tools':'In this lesson'}</p>
+    <nav class="lesson-nav" aria-label="${logic?'Logic study tools':'Lesson sections'}">${logic?logicModes.map(([part,symbol,label])=>link(`logic/${part}`,`${icon(symbol)}<span>${label}</span>`,`class="${route.view==='logic'&&(route.part||'explorer')===part?'active':''}"`)).join(''):sections.map((section,index)=>link(`lesson/${section.id}`,`<span class="step-number ${state.completed.includes(section.id)?'done':''}">${state.completed.includes(section.id)?icon('check'):String(index+1).padStart(2,'0')}</span><span>${section.label}</span>`,`class="${route.part===section.id?'active':''}"`)).join('')}</nav>`:''}
     <div class="rail-bottom">
-      ${link('notes',`${icon('note')}<span>My notes</span>`,`class="rail-link ${route.view==='notes'?'active':''}"`)}
+      ${contextual?link(logic?'notes/logic-circuit-design':'notes',`${icon('note')}<span>My notes</span>`,`class="rail-link ${route.view==='notes'?'active':''}"`):''}
       ${link('about',`${icon('info')}<span>About this space</span>`,`class="rail-link ${route.view==='about'?'active':''}"`)}
-      <div class="local-progress"><p><span>Lesson progress</span><span id="progress-count">${complete} / ${sections.length}</span></p><div class="progress-track" role="progressbar" aria-label="Completed lesson sections" aria-valuemin="0" aria-valuemax="${sections.length}" aria-valuenow="${complete}"><div class="progress-fill" style="width:${100*complete/sections.length}%"></div></div><p class="small">${persistent?'Saved on this device':'Saving is unavailable in this browser'}</p></div>
+      ${!contextual?'':logic?'<div class="local-progress"><p>Practice at your own pace</p><p class="small">Your quiz can resume on this device.</p></div>':`<div class="local-progress"><p><span>Lesson progress</span><span id="progress-count">${complete} / ${sections.length}</span></p><div class="progress-track" role="progressbar" aria-label="Completed lesson sections" aria-valuemin="0" aria-valuemax="${sections.length}" aria-valuenow="${complete}"><div class="progress-fill" style="width:${100*complete/sections.length}%"></div></div><p class="small">${persistent?'Saved on this device':'Saving is unavailable in this browser'}</p></div>`}
     </div>
   </aside>`;
 }
 
 function heading() {
-  const custom={subjects:['A little more clarity.<br>A lot more understanding.','Your notes, diagrams, and practice questions, together in one study space. Pick a subject and make it make sense.'],subject:['Feedback & Control','From systems and signals to simpler diagrams. Start with the current lesson, and build your understanding one idea at a time.'],notes:['Make it your own.','A space for the explanation that finally clicked, a question for class, or the mistake you don’t want to make twice.'],about:['Made for the way we learn.','Shared lessons for the class. A little structure, a clear diagram, and the freedom to work through things at your own pace.']};
-  if(route.view==='subject') {const subject=subjects.find(s=>s.id===route.part);if(subject) custom.subject=[esc(subject.title),esc(subject.description)];}
+  const custom={subjects:['A little more clarity.<br>A lot more understanding.','Your notes, diagrams, and practice questions, together in one study space. Pick a subject and make it make sense.'],subject:['Your next idea.','A lesson, an experiment, and a chance to check what you know.'],notes:['Make it your own.','A space for the explanation that finally clicked, a question for class, or the mistake you don’t want to make twice.'],about:['Made for the way we learn.','Shared lessons for the class. A little structure, a clear diagram, and the freedom to work through things at your own pace.'],logic:['Karnaugh maps<br>& Boolean logic','Turn a truth table into a simpler circuit. Explore the patterns, build the groups, and practice the reasoning.']};
+  if(route.view==='subject'){const subject=subjects.find(s=>s.id===route.part);if(subject)custom.subject=[esc(subject.title),esc(subject.description)];}
   const [title,description]=custom[route.view]||['Block diagram<br>reduction','Complex systems, one block at a time. Learn to follow the signal, simplify the diagram, and find the transfer function.'];
-  const isLesson=!custom[route.view];
-  return `<section class="page-heading"><div class="heading-line"><h1 id="page-title" tabindex="-1">${title}</h1>${isLesson?`<div class="heading-actions"><button class="icon-button ${state.bookmark?'bookmarked':''}" data-action="bookmark" aria-label="${state.bookmark?'Remove bookmark':'Bookmark this lesson'}" aria-pressed="${state.bookmark}">${icon('bookmark')}</button><button class="icon-button" data-action="share" aria-label="Copy lesson link">${icon('share')}</button></div>`:''}</div><p class="lead">${description}</p>${isLesson?`<div class="lesson-meta"><span>${icon('book')}Feedback &amp; Control</span><span>${icon('layers')}Week 04</span><span>${icon('quiz')}8 rules · 12 practice questions</span></div><nav class="tabbar" aria-label="Study modes">${[['lesson','book','Lesson'],['lab','lab','Reduction lab'],['quiz','quiz','Practice quiz'],['reference','layers','Quick reference']].map(([id,symbol,label])=>link(id,`${icon(symbol)}${label}`,`class="${route.view===id?'active':''}" ${route.view===id?'aria-current="page"':''}`)).join('')}</nav>`:''}</section>`;
+  const isLogic=route.view==='logic';
+  const isFeedback=!custom[route.view];
+  const marked=isLogic?state.logicBookmark:state.bookmark;
+  const modes=isLogic?logicModes.map(([part,symbol,label])=>[`logic/${part}`,symbol,label]):[['lesson','book','Lesson'],['lab','lab','Reduction lab'],['quiz','quiz','Practice quiz'],['reference','layers','Quick reference']];
+  const modeActive=target=>isLogic?target===`logic/${route.part||'explorer'}`:target===route.view;
+  return `<section class="page-heading"><div class="heading-line"><h1 id="page-title" tabindex="-1">${title}</h1>${isLogic||isFeedback?`<div class="heading-actions"><button class="icon-button ${marked?'bookmarked':''}" data-action="bookmark" aria-label="${marked?'Remove bookmark':'Bookmark this lesson'}" aria-pressed="${marked}">${icon('bookmark')}</button><button class="icon-button" data-action="share" aria-label="Copy lesson link">${icon('share')}</button></div>`:''}</div><p class="lead">${description}</p>${isLogic||isFeedback?`<div class="lesson-meta"><span>${icon('book')}${isLogic?'Logic Circuit &amp; Design':'Feedback &amp; Control'}</span><span>${icon('layers')}${isLogic?'2–5 variables':'Week 04'}</span><span>${icon('quiz')}${isLogic?'SOP · POS · Truth tables':'8 rules · 12 practice questions'}</span></div><nav class="tabbar ${isLogic?'logic-tabbar':''}" aria-label="Study modes">${modes.map(([target,symbol,label])=>link(target,`${icon(symbol)}${label}`,`class="${modeActive(target)?'active':''}" ${modeActive(target)?'aria-current="page"':''}`)).join('')}</nav>`:''}</section>`;
 }
 
 function hero() {
@@ -147,17 +163,27 @@ function reference() {
 }
 
 function notes() {
-  return `<div class="notes-layout"><div class="notes-toolbar"><label for="personal-notes">Block diagram reduction · Personal notes</label><span class="save-status" id="save-status">${persistent?'Saved on this device':'Browser storage unavailable'}</span></div><textarea id="personal-notes" class="notes-editor" spellcheck="true" placeholder="What finally made sense?\n\nA rule I want to remember…\nA question for the next class…">${esc(state.notes)}</textarea><div class="notes-actions"><button class="button secondary" data-action="export-notes">${icon('download')}Download my notes</button>${link('lesson',`Return to the lesson ${icon('arrow')}`,'class="button text"')}</div><p class="notes-help">Your notes are private to this browser on this device. They are not shared with classmates or synced to an account. Download a copy to keep a backup.</p>${callout('Try explaining <strong>why</strong> a moved pickoff needs G or 1/G in your own words. If the branch signal still makes sense, you’ve understood the move.')}</div>`;
+  const logic=subjectId()==='logic-circuit-design';
+  const note=logic?state.logicNotes:state.notes;
+  const noteTitle=logic?'Karnaugh maps & Boolean logic':'Block diagram reduction';
+  return `<div class="notes-layout"><div class="notes-toolbar"><label for="personal-notes">${noteTitle} · Personal notes</label><span class="save-status" id="save-status">${persistent?'Saved on this device':'Browser storage unavailable'}</span></div><textarea id="personal-notes" class="notes-editor" spellcheck="true" placeholder="What finally made sense?\n\nA rule I want to remember…\nA question for the next class…">${esc(note)}</textarea><div class="notes-actions"><button class="button secondary" data-action="export-notes">${icon('download')}Download my notes</button>${link(logic?'logic/review':'lesson',`Return to the lesson ${icon('arrow')}`,'class="button text"')}</div><p class="notes-help">Your notes are private to this browser on this device. They are not shared with classmates or synced to an account. Download a copy to keep a backup.</p>${callout(logic?'Explain why a changing variable disappears from a group, or write a reminder about the difference between SOP and POS.':'Try explaining <strong>why</strong> a moved pickoff needs G or 1/G in your own words. If the branch signal still makes sense, you’ve understood the move.')}</div>`;
 }
 
 function subjectIndex() {
   const selected=route.view==='subject'?subjects.find(s=>s.id===route.part):null;
   if(route.view==='subject'&&!selected) return notFound();
-  return `<div class="subject-banner"><div><h2>${selected?'Your current lesson.':'A place for every subject.'}</h2><p>${selected?'Read it, explore it, and check what you know.':'Start with Feedback & Control. Other subjects can grow here as your notes do.'}</p></div><div class="subject-mark">${icon(selected?'network':'book')}</div></div>${(selected?selected.lessons:subjects).map(item=>`<a class="subject-row" href="#${selected?item.route:`subject/${item.id}`}">${icon(selected?'layers':item.icon)}<div><h3>${item.title}</h3><p>${selected?`Week ${item.week} · ${item.description}`:item.description}</p></div><div class="subject-count">${selected?'Open lesson':`${item.lessons.length} lesson`}${icon('arrow')}</div></a>`).join('')}${!selected?`<div class="empty-subjects">${icon('plus')}<div><h3>Room for whatever you’re learning next.</h3><p>New subjects join this library when their lessons are ready. For now, the complete Week 4 lesson is ready to explore.</p></div></div>`:''}${state.bookmark?`<div class="next-lesson"><div><h3>Your saved lesson</h3><p>Block diagram reduction · Feedback &amp; Control</p></div>${link('lesson',`Continue studying ${icon('arrow')}`,'class="button primary"')}</div>`:''}`;
+  return `<div class="subject-banner"><div><h2>${selected?'Your study tools.':'A place for every subject.'}</h2><p>${selected?'Read it, explore it, and check what you know.':'Two subjects, visual explanations, and practice tools. Pick what you’re working on today.'}</p></div><div class="subject-mark">${icon(selected?'network':'book')}</div></div>${(selected?selected.lessons:subjects).map(item=>`<a class="subject-row" href="#${selected?item.route:`subject/${item.id}`}">${icon(selected?'layers':item.icon)}<div><h3>${item.title}</h3><p>${selected?`${item.week?`Week ${item.week}`:item.kind||'Lesson'} · ${item.description}`:item.description}</p></div><div class="subject-count">${selected?'Open lesson':`${item.lessons.length} lesson`}${icon('arrow')}</div></a>`).join('')}${!selected?`<div class="empty-subjects">${icon('plus')}<div><h3>Room for whatever you’re learning next.</h3><p>A new lecture, a tough topic, a better explanation. There’s room for it here.</p></div></div>`:''}${state.bookmark?`<div class="next-lesson"><div><h3>Your saved lesson</h3><p>Block diagram reduction · Feedback &amp; Control</p></div>${link('lesson',`Continue studying ${icon('arrow')}`,'class="button primary"')}</div>`:''}${state.logicBookmark?`<div class="next-lesson"><div><h3>Your saved logic tools</h3><p>Karnaugh maps &amp; Boolean logic · Logic Circuit &amp; Design</p></div>${link('logic/explorer',`Continue studying ${icon('arrow')}`,'class="button primary"')}</div>`:''}`;
 }
 
 function about() {
-  return `<article class="about-layout"><h2>One study space. Many subjects.</h2><p>SchoolNotes brings class notes, visual explanations, interactive examples, and practice into one place. Feedback &amp; Control is the first subject; the library is built to grow.</p><h2>Where this lesson comes from</h2><p><strong>Week4_block diagrams_reduction.pdf</strong>, a 43-page lecture deck supplied for this course. Page references below use the PDF page numbers.</p><table class="symbol-table"><thead><tr><th>Pages</th><th>What we use</th></tr></thead><tbody><tr><td>2–16</td>Diagram notation, processes, signals, units, and feedback.</td></tr><tr><td>17–19</td>Reduction rules and junction-moving techniques.</td></tr><tr><td>20–23</td>Example 1(a), recreated in the guided reduction lab.</td></tr><tr><td>35–40</td>Superposition for multiple independent inputs.</td></tr></tbody></table><p class="notes-help">The warm-up loop, gain sandbox, plant-input disturbance example, and quiz questions are original teaching material. The original slide PDF is not bundled with this public-ready site.</p><h2>A few mathematical assumptions</h2><ul><li>Blocks use scalar SISO linear time-invariant transfer functions, with zero initial conditions.</li><li>We often write G for G(s). Algebraic moves involving 1/G require the relevant inverse to exist.</li><li>All summing-point input units must agree. Each sign belongs to its incoming branch.</li><li>Transfer-function reduction describes the input-output relationship. It does not automatically prove internal stability or physical realizability.</li></ul><h2>Your place, on your device</h2><p>Lesson checkmarks, bookmarks, quiz answers, walkthrough position, and personal notes use this browser’s local storage. Clearing browser data clears them. No login, analytics, or shared database is used.</p><div class="next-lesson"><div><h3>Find your own way through it.</h3><p>Read first, experiment first, or jump straight to a rule.</p></div>${link('lesson',`Back to the lesson ${icon('arrow')}`,'class="button primary"')}</div></article>`;
+  return `<article class="about-layout"><h2>One study space. Many subjects.</h2><p>SchoolNotes brings class notes, visual explanations, interactive examples, and practice into one place. Feedback &amp; Control and Logic Circuit &amp; Design each have their own lessons and interactive tools.</p><h2>Where the Feedback &amp; Control lesson comes from</h2><p><strong>Week4_block diagrams_reduction.pdf</strong>, a 43-page lecture deck supplied for this course. Page references below use the PDF page numbers.</p><table class="symbol-table"><thead><tr><th>Pages</th><th>What we use</th></tr></thead><tbody><tr><td>2–16</td>Diagram notation, processes, signals, units, and feedback.</td></tr><tr><td>17–19</td>Reduction rules and junction-moving techniques.</td></tr><tr><td>20–23</td>Example 1(a), recreated in the guided reduction lab.</td></tr><tr><td>35–40</td>Superposition for multiple independent inputs.</td></tr></tbody></table><p class="notes-help">The warm-up loop, gain sandbox, plant-input disturbance example, and quiz questions are original teaching material. The original slide PDF is not bundled with this public-ready site.</p><h2>Logic Circuit &amp; Design</h2><p>The source is your <strong>LogicCircuitAndDesign.html</strong> reviewer. It contributes the five-variable seatwork, four map layouts, generated practice, truth-table problems, and grouping tools. The review notes clarify standard SOP/POS semantics; POS answers represent the displayed original function, with maxterm prompts naming its zero rows.</p><p>Logic quiz generation and current-question actions are saved on this device so you can resume after a reload. Notes and bookmarks are separate for each subject.</p><h2>Feedback and Control assumptions</h2><ul><li>Blocks use scalar SISO linear time-invariant transfer functions, with zero initial conditions.</li><li>We often write G for G(s). Algebraic moves involving 1/G require the relevant inverse to exist.</li><li>All summing-point input units must agree. Each sign belongs to its incoming branch.</li><li>Transfer-function reduction describes the input-output relationship. It does not automatically prove internal stability or physical realizability.</li></ul><h2>Your place, on your device</h2><p>Lesson checkmarks, bookmarks, quiz answers, walkthrough position, and personal notes use this browser’s local storage. Clearing browser data clears them. No login, analytics, or shared database is used.</p><div class="next-lesson"><div><h3>Find your own way through it.</h3><p>Read first, experiment first, or jump straight to a rule.</p></div>${link('subjects',`Browse subjects ${icon('arrow')}`,'class="button primary"')}</div></article>`;
+}
+
+function logicView() {
+  const part=route.part||'explorer';
+  const copy={explorer:['One function. Four ways to see it.','Your original five-variable seatwork, with selectable groups and a variable-by-variable explanation.'],review:['Make the patterns make sense.','Read a concept, open its worked widget, and test the reasoning for yourself.'],practice:['Practice the reasoning.','Generated questions take you from map values to groups and a minimized answer. Your attempt saves automatically.'],'truth-tables':['Start with the inputs.','Work from a word problem, Boolean expression, or minterm list. Fill every output, then check your thinking.'],paper:['Take the working to paper.','The seatwork function and all four layouts, with group locations and the complete SOP.']};
+  const [title,description]=copy[part]||copy.explorer;
+  return `<div class="view-intro"><div><h2>${title}</h2><p>${description}</p></div>${part==='paper'?`<button class="button text" data-action="print">${icon('print')}Print the guide</button>`:''}</div><div id="logic-root"></div>`;
 }
 
 function notFound() { return `<div class="about-layout"><h2>This note hasn’t been written yet.</h2><p class="lead">That link doesn’t match a lesson in this study space.</p>${link('subjects',`Browse subjects ${icon('arrow')}`,'class="button primary"')}</div>`; }
@@ -172,15 +198,18 @@ function searchResults(query='') {
 function render({preserve=false,focus=false}={}) {
   const scroll=window.scrollY;
   route=currentRoute();
-  const views={lesson,lab,quiz:quizPage,reference,notes,subjects:subjectIndex,subject:subjectIndex,about};
+  const views={lesson,lab,quiz:quizPage,reference,notes,subjects:subjectIndex,subject:subjectIndex,about,logic:logicView};
   const view=views[route.view]||notFound;
-  const sectionTitle=['subjects','subject','notes','about'].includes(route.view)?(route.view==='notes'?'My notes':route.view==='about'?'About this space':'All subjects'):'Week 04';
+  const activeSubject=subjects.find(s=>s.id===subjectId());
+  const sectionTitle=['subjects','subject','notes','about'].includes(route.view)?(route.view==='notes'?'My notes':route.view==='about'?'About this space':route.view==='subject'?'Study tools':'All subjects'):route.view==='logic'?'K-map tools':'Week 04';
+  const breadcrumbs=route.view==='subjects'?'<span>All subjects</span>':route.view==='about'?`${link('subjects','Subjects')}${icon('chevron')}<span>About this space</span>`:`${link('subjects','Subjects')}${icon('chevron')}<span class="crumb-subject">${link(`subject/${activeSubject.id}`,esc(activeSubject.title))}</span><span class="crumb-subject">${icon('chevron')}</span><span>${sectionTitle}</span>`;
   document.documentElement.dataset.theme=state.theme;
-  $('#app').innerHTML=`${sidebar()}<div class="workspace"><header class="topbar"><button class="icon-button mobile-menu" data-action="open-menu" aria-label="Open navigation" aria-expanded="false">${icon('menu')}</button><div class="breadcrumbs">${link('subjects','Subjects')}${icon('chevron')}<span class="crumb-subject">${link('subject/feedback-control','Feedback &amp; Control')}</span><span class="crumb-subject">${icon('chevron')}</span><span>${sectionTitle}</span></div><div class="topbar-tools"><button class="search-open" data-action="open-search" aria-label="Search SchoolNotes">${icon('search')}<span>Search your notes</span><kbd>Ctrl K</kbd></button><button class="icon-button theme-control" data-action="theme" aria-label="Switch to ${state.theme==='dark'?'light':'dark'} mode" title="Switch to ${state.theme==='dark'?'light':'dark'} mode">${icon(state.theme==='dark'?'sun':'moon')}</button></div></header><main id="main">${heading()}<div class="page-body" id="view">${view()}</div></main><footer class="page-footer"><span>SchoolNotes · A little clearer, together.</span>${link('about','Lesson sources &amp; how this works')}</footer></div>${searchDialog()}`;
-  document.title=`${route.view==='subjects'?'Your study space':route.view==='notes'?'My notes':route.view==='about'?'About':route.view==='subject'?'Feedback & Control':'Block diagram reduction'} · SchoolNotes`;
+  $('#app').innerHTML=`${sidebar()}<div class="workspace"><header class="topbar"><button class="icon-button mobile-menu" data-action="open-menu" aria-label="Open navigation" aria-expanded="false">${icon('menu')}</button><div class="breadcrumbs">${breadcrumbs}</div><div class="topbar-tools"><button class="search-open" data-action="open-search" aria-label="Search SchoolNotes">${icon('search')}<span>Search your notes</span><kbd>Ctrl K</kbd></button><button class="icon-button theme-control" data-action="theme" aria-label="Switch to ${state.theme==='dark'?'light':'dark'} mode" title="Switch to ${state.theme==='dark'?'light':'dark'} mode">${icon(state.theme==='dark'?'sun':'moon')}</button></div></header><main id="main">${heading()}<div class="page-body" id="view">${view()}</div></main><footer class="page-footer"><span>SchoolNotes · A little clearer, together.</span>${link('about','Lesson sources &amp; how this works')}</footer></div>${searchDialog()}`;
+  if(route.view==='logic')mountLogic($('#logic-root'),route.part||'explorer',{navigate:mode=>{if(location.hash!==`#logic/${mode}`)nav(`logic/${mode}`);}});
+  document.title=`${route.view==='logic'?'Karnaugh maps & Boolean logic':route.view==='subjects'?'Your study space':route.view==='notes'?'My notes':route.view==='about'?'About':route.view==='subject'?activeSubject.title:'Block diagram reduction'} · SchoolNotes`;
   if(route.view==='lesson'&&sections.some(s=>s.id===route.part)) requestAnimationFrame(()=>document.getElementById(route.part)?.scrollIntoView({behavior:'instant',block:'start'}));
-  else if(preserve) window.scrollTo(0,scroll);
-  else window.scrollTo(0,0);
+  else if(preserve) window.scrollTo({top:scroll,left:0,behavior:'instant'});
+  else window.scrollTo({top:0,left:0,behavior:'instant'});
   if(focus) $('#page-title')?.focus({preventScroll:true});
 }
 
@@ -198,8 +227,8 @@ document.addEventListener('click',async event=>{
   if(!control) return;
   const action=control.dataset.action;
   if(action==='hero-next'||action==='hero-step') {state.hero=action==='hero-next'?(state.hero+1)%3:Number(control.dataset.step);$('#reduction-preview').outerHTML=hero();}
-  if(action==='bookmark') {state.bookmark=!state.bookmark;const ok=save();control.classList.toggle('bookmarked',state.bookmark);control.setAttribute('aria-pressed',String(state.bookmark));control.setAttribute('aria-label',state.bookmark?'Remove bookmark':'Bookmark this lesson');toast(ok?(state.bookmark?'Lesson saved to your study space.':'Bookmark removed.'):'Bookmark changed for this visit; browser storage is unavailable.');}
-  if(action==='share') {try {await navigator.clipboard.writeText(`${location.href.split('#')[0]}#lesson`);toast('Lesson link copied.');}catch{toast('Copy the page address from your browser to share this lesson.');}}
+  if(action==='bookmark') {const key=route.view==='logic'?'logicBookmark':'bookmark';state[key]=!state[key];const ok=save();control.classList.toggle('bookmarked',state[key]);control.setAttribute('aria-pressed',String(state[key]));control.setAttribute('aria-label',state[key]?'Remove bookmark':'Bookmark this lesson');toast(ok?(state[key]?'Lesson saved to your study space.':'Bookmark removed.'):'Bookmark changed for this visit; browser storage is unavailable.');}
+  if(action==='share') {try {await navigator.clipboard.writeText(`${location.href.split('#')[0]}#${route.view==='logic'?`logic/${route.part||'explorer'}`:'lesson'}`);toast('Study link copied.');}catch{toast('Copy the page address from your browser to share these notes.');}}
   if(action==='complete') {const id=control.dataset.section;state.completed=state.completed.includes(id)?state.completed.filter(s=>s!==id):[...state.completed,id];const ok=save();const completed=state.completed.includes(id);control.innerHTML=`${icon(completed?'check':'circle')}${completed?'Section complete':'Mark section complete'}`;control.setAttribute('aria-pressed',String(completed));const asideMarkup=sidebar();$('#sidebar').outerHTML=asideMarkup.slice(asideMarkup.indexOf('<aside'));if(!ok)toast('Progress is kept for this visit; browser storage is unavailable.');}
   if(action==='theme') {state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;control.innerHTML=icon(state.theme==='dark'?'sun':'moon');control.setAttribute('aria-label',`Switch to ${state.theme==='dark'?'light':'dark'} mode`);control.title=`Switch to ${state.theme==='dark'?'light':'dark'} mode`;save();}
   if(action==='lab-next')updateLab(1);
@@ -219,14 +248,14 @@ document.addEventListener('click',async event=>{
   if(action==='open-menu'){$('#sidebar').classList.add('open');$('.menu-backdrop').classList.add('open');control.setAttribute('aria-expanded','true');}
   if(action==='close-menu'){$('#sidebar').classList.remove('open');$('.menu-backdrop').classList.remove('open');$('.mobile-menu')?.setAttribute('aria-expanded','false');}
   if(action==='print')window.print();
-  if(action==='export-notes'){const blob=new Blob([`# Block diagram reduction\n\n${state.notes||'No personal notes yet.'}\n`],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=url;anchor.download='schoolnotes-block-diagram-reduction.md';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your notes have been downloaded.');}
+  if(action==='export-notes'){const logic=subjectId()==='logic-circuit-design';const note=logic?state.logicNotes:state.notes;const title=logic?'Karnaugh maps & Boolean logic':'Block diagram reduction';const blob=new Blob([`# ${title}\n\n${note||'No personal notes yet.'}\n`],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=url;anchor.download=logic?'schoolnotes-logic-circuit-design.md':'schoolnotes-block-diagram-reduction.md';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your notes have been downloaded.');}
 });
 
 document.addEventListener('input',event=>{
   if(event.target.id==='search-input')searchResults(event.target.value);
   if(event.target.id==='forward-gain'){state.g=Number(event.target.value);updateSandbox();}
   if(event.target.id==='feedback-gain'){state.h=Number(event.target.value);updateSandbox();}
-  if(event.target.id==='personal-notes'){state.notes=event.target.value;const ok=save();$('#save-status').textContent=ok?'Saved on this device':'Not saved · Download a backup';}
+  if(event.target.id==='personal-notes'){state[subjectId()==='logic-circuit-design'?'logicNotes':'notes']=event.target.value;const ok=save();$('#save-status').textContent=ok?'Saved on this device':'Not saved · Download a backup';}
   if(event.target.classList.contains('reference-search')){const query=event.target.value.trim().toLowerCase();document.querySelectorAll('[data-rule-link]').forEach(element=>element.hidden=!element.dataset.ruleLink.includes(query));}
 });
 document.addEventListener('change',event=>{if(event.target.id==='feedback-sign'){state.sign=event.target.value;updateSandbox();}});

@@ -1,5 +1,17 @@
 # Feature record
 
+## 2026-10-20 — Logic Circuit & Design
+
+- Added a second native subject and made the subject library the default entry route.
+- Adapted the supplied interactive reviewer into five study modes: K-map explorer, review notes, mock quiz, truth tables, and paper guide.
+- Preserved all four five-variable layouts, the seatwork function, selectable groups, coverage inspection, and the alternate final loop.
+- Added nine review topics with interactive worked widgets and clearer original-function SOP/POS semantics.
+- Preserved generated two-to-five-variable quizzes, staged solving, partial-credit feedback, and design/truth-table exercises.
+- Added deterministic quiz generation and bounded current-question action replay for device-local resume.
+- Added separate notes and bookmarks for each subject, logic search results, keyboard map controls, and black/light styling.
+- Preserved keyboard focus and map scroll through widget redraws; truth-table cells announce their row, output, and current state.
+- Added independent Boolean-equivalence/minimization tests and migration provenance. See `LOGIC_CIRCUIT_DESIGN.md` for details.
+
 ## 2026-10-20 — First shared study space
 
 - Responsive subject library and separate subject catalog; Feedback and Control is the first published lesson.

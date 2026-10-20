@@ -1,6 +1,6 @@
 # SchoolNotes
 
-A shared study space for class notes, interactive explanations, and practice. The library supports multiple subjects; **Feedback & Control → Week 4: Block diagram reduction** is the first complete lesson.
+A shared study space for class notes, interactive explanations, and practice. The library opens with two subjects: **Feedback & Control → Block diagram reduction** and **Logic Circuit & Design → Karnaugh maps & Boolean logic**.
 
 ## Run locally
 
@@ -27,7 +27,11 @@ npm start     # Preview dist/ after building
 - A three-step warm-up and seven-step walkthrough of lecture Example 1(a).
 - A feedback sandbox with adjustable gains, both feedback signs, and a singular-case explanation.
 - A 12-question quiz with immediate explanations, review links, and resumable answers.
-- Section checkmarks, bookmarks, private personal notes, and Markdown note downloads.
+- Four five-variable Karnaugh-map layouts with selectable loops, coverage inspection, and variable-by-variable explanations.
+- Logic review notes, a paper guide, and generated quizzes with staged map → loops → expression working.
+- SOP/POS, don't-care, overlay/reflection, and truth-table/design practice across two to five variables.
+- Saved logic quiz sessions, including partially completed current-question working.
+- Section checkmarks, subject bookmarks, separate private notes per subject, and Markdown note downloads.
 
 Progress, answers, theme, and notes stay in the current browser. There is no shared database or account sync. See [feature history](docs/FEATURES.md) and [lesson provenance](docs/LESSON_SOURCES.md).
 
@@ -61,11 +65,13 @@ site/
     content.js        Rules, quiz items, sections, search entries
     diagrams.js       Accessible SVG figures and walkthrough steps
     models.js         Pure transfer-function calculations
+    logic/            Scoped logic component, Boolean helpers, quiz engine, and review content
 scripts/
   serve.mjs           Local HTTP preview
   build.mjs           Static build
 tests/
   models.test.js      Equation and content validation
+  logic.test.js       Boolean equivalence, minimization, seatwork, and seed validation
 docs/                 Architecture, sources, features, and QA
 netlify.toml          Deployment settings for your Netlify connection
 ```

@@ -1,9 +1,9 @@
 {
   "name": "schoolnotes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "A shared study wiki with visual Feedback and Control lessons.",
+  "description": "A shared study wiki with visual lessons, Karnaugh maps, and interactive practice across subjects.",
   "engines": { "node": ">=22" },
   "scripts": {
     "dev": "node scripts/serve.mjs",

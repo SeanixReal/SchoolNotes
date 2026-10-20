@@ -33,6 +33,12 @@ export const quiz = [
 ];
 
 export const searchEntries = [
+  {title:'Logic Circuit & Design',detail:'Boolean logic, Karnaugh maps, SOP, POS, and truth tables',target:'subject/logic-circuit-design'},
+  {title:'Karnaugh map explorer',detail:'Five-variable K-map, overlay and reflection layouts, grouping',target:'logic/explorer'},
+  {title:'Boolean logic review',detail:'SOP versus POS, Gray code, adjacency, don’t-cares',target:'logic/review'},
+  {title:'Logic mock quiz',detail:'Generated K-map problems, loop terms, neighbors and design questions',target:'logic/practice'},
+  {title:'Build a truth table',detail:'Word problems, comparators, parity, BCD, Excess-3, and adders',target:'logic/truth-tables'},
+  {title:'K-map paper guide',detail:'Worked five-variable SOP in four layouts',target:'logic/paper'},
   ...sections.map(section => ({ title: section.label, detail: section.summary, target: `lesson/${section.id}` })),
   ...rules.map(rule => ({ title: rule.title, detail: `${rule.short} · ${rule.formula}`, target: `reference/${rule.id}` })),
   {title:'Lecture Example 1(a)',detail:'Step-by-step reduction from pages 20–23',target:'lab/lecture'},

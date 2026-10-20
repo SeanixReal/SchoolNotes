@@ -104,6 +104,7 @@
   .tabbar a .icon { height: 16px; width: 16px; }
   .tabbar a.active { border-bottom-color: var(--green); color: var(--green); font-weight: 600; }
   .tabbar a:hover { color: var(--green); }
+  .logic-tabbar { gap:23px; overflow-x:auto; scrollbar-width:thin; }
   .page-body { padding: 26px 0 65px; }
   .page-footer { display: flex; gap: 18px; justify-content: space-between; border-top: 1px solid var(--line); padding: 21px 0 30px; color: var(--muted); font-size: 11px; }
   .page-footer a { text-decoration: none; }
