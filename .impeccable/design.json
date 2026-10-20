@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-20T14:37:57.558Z",
+  "title": "Design System: SchoolNotes",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Black Paper",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Charcoal Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Charcoal Rail",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Reading Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0053 106.50)",
+          "oklch(26.43% 0.0053 106.50)",
+          "oklch(37.86% 0.0053 106.50)",
+          "oklch(49.29% 0.0053 106.50)",
+          "oklch(60.71% 0.0053 106.50)",
+          "oklch(72.14% 0.0053 106.50)",
+          "oklch(83.57% 0.0053 106.50)",
+          "oklch(95.00% 0.0053 106.50)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Supporting Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0098 113.22)",
+          "oklch(26.43% 0.0098 113.22)",
+          "oklch(37.86% 0.0098 113.22)",
+          "oklch(49.29% 0.0098 113.22)",
+          "oklch(60.71% 0.0098 113.22)",
+          "oklch(72.14% 0.0098 113.22)",
+          "oklch(83.57% 0.0098 113.22)",
+          "oklch(95.00% 0.0098 113.22)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Signal Green",
+        "tonalRamp": [
+          "oklch(15.00% 0.0821 130.92)",
+          "oklch(26.43% 0.0821 130.92)",
+          "oklch(37.86% 0.0821 130.92)",
+          "oklch(49.29% 0.0821 130.92)",
+          "oklch(60.71% 0.0821 130.92)",
+          "oklch(72.14% 0.0821 130.92)",
+          "oklch(83.57% 0.0821 130.92)",
+          "oklch(95.00% 0.0821 130.92)"
+        ]
+      },
+      "green-hover": {
+        "role": "primary",
+        "displayName": "Signal Green Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.0733 129.79)",
+          "oklch(26.43% 0.0733 129.79)",
+          "oklch(37.86% 0.0733 129.79)",
+          "oklch(49.29% 0.0733 129.79)",
+          "oklch(60.71% 0.0733 129.79)",
+          "oklch(72.14% 0.0733 129.79)",
+          "oklch(83.57% 0.0733 129.79)",
+          "oklch(95.00% 0.0733 129.79)"
+        ]
+      },
+      "on-green": {
+        "role": "primary",
+        "displayName": "Signal Green Foreground",
+        "tonalRamp": [
+          "oklch(15.00% 0.0306 133.50)",
+          "oklch(26.43% 0.0306 133.50)",
+          "oklch(37.86% 0.0306 133.50)",
+          "oklch(49.29% 0.0306 133.50)",
+          "oklch(60.71% 0.0306 133.50)",
+          "oklch(72.14% 0.0306 133.50)",
+          "oklch(83.57% 0.0306 133.50)",
+          "oklch(95.00% 0.0306 133.50)"
+        ]
+      },
+      "sage": {
+        "role": "neutral",
+        "displayName": "Quiet Plate",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15.00% 0.0071 118.23)",
+          "oklch(26.43% 0.0071 118.23)",
+          "oklch(37.86% 0.0071 118.23)",
+          "oklch(49.29% 0.0071 118.23)",
+          "oklch(60.71% 0.0071 118.23)",
+          "oklch(72.14% 0.0071 118.23)",
+          "oklch(83.57% 0.0071 118.23)",
+          "oklch(95.00% 0.0071 118.23)"
+        ]
+      },
+      "accent-bg": {
+        "role": "secondary",
+        "displayName": "Caution Plate",
+        "tonalRamp": [
+          "oklch(15.00% 0.0221 78.75)",
+          "oklch(26.43% 0.0221 78.75)",
+          "oklch(37.86% 0.0221 78.75)",
+          "oklch(49.29% 0.0221 78.75)",
+          "oklch(60.71% 0.0221 78.75)",
+          "oklch(72.14% 0.0221 78.75)",
+          "oklch(83.57% 0.0221 78.75)",
+          "oklch(95.00% 0.0221 78.75)"
+        ]
+      },
+      "light-paper": {
+        "role": "neutral",
+        "displayName": "Light Black Paper",
+        "tonalRamp": [
+          "oklch(15.00% 0.0028 128.49)",
+          "oklch(26.43% 0.0028 128.49)",
+          "oklch(37.86% 0.0028 128.49)",
+          "oklch(49.29% 0.0028 128.49)",
+          "oklch(60.71% 0.0028 128.49)",
+          "oklch(72.14% 0.0028 128.49)",
+          "oklch(83.57% 0.0028 128.49)",
+          "oklch(95.00% 0.0028 128.49)"
+        ]
+      },
+      "light-surface": {
+        "role": "neutral",
+        "displayName": "Light Charcoal Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "light-rail": {
+        "role": "neutral",
+        "displayName": "Light Charcoal Rail",
+        "tonalRamp": [
+          "oklch(15.00% 0.0085 128.56)",
+          "oklch(26.43% 0.0085 128.56)",
+          "oklch(37.86% 0.0085 128.56)",
+          "oklch(49.29% 0.0085 128.56)",
+          "oklch(60.71% 0.0085 128.56)",
+          "oklch(72.14% 0.0085 128.56)",
+          "oklch(83.57% 0.0085 128.56)",
+          "oklch(95.00% 0.0085 128.56)"
+        ]
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Light Reading Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0351 169.43)",
+          "oklch(26.43% 0.0351 169.43)",
+          "oklch(37.86% 0.0351 169.43)",
+          "oklch(49.29% 0.0351 169.43)",
+          "oklch(60.71% 0.0351 169.43)",
+          "oklch(72.14% 0.0351 169.43)",
+          "oklch(83.57% 0.0351 169.43)",
+          "oklch(95.00% 0.0351 169.43)"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Light Supporting Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0286 159.81)",
+          "oklch(26.43% 0.0286 159.81)",
+          "oklch(37.86% 0.0286 159.81)",
+          "oklch(49.29% 0.0286 159.81)",
+          "oklch(60.71% 0.0286 159.81)",
+          "oklch(72.14% 0.0286 159.81)",
+          "oklch(83.57% 0.0286 159.81)",
+          "oklch(95.00% 0.0286 159.81)"
+        ]
+      },
+      "light-green": {
+        "role": "primary",
+        "displayName": "Light Signal Green",
+        "tonalRamp": [
+          "oklch(15.00% 0.0700 164.66)",
+          "oklch(26.43% 0.0700 164.66)",
+          "oklch(37.86% 0.0700 164.66)",
+          "oklch(49.29% 0.0700 164.66)",
+          "oklch(60.71% 0.0700 164.66)",
+          "oklch(72.14% 0.0700 164.66)",
+          "oklch(83.57% 0.0700 164.66)",
+          "oklch(95.00% 0.0700 164.66)"
+        ]
+      },
+      "light-green-hover": {
+        "role": "primary",
+        "displayName": "Light Signal Green Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.0653 164.23)",
+          "oklch(26.43% 0.0653 164.23)",
+          "oklch(37.86% 0.0653 164.23)",
+          "oklch(49.29% 0.0653 164.23)",
+          "oklch(60.71% 0.0653 164.23)",
+          "oklch(72.14% 0.0653 164.23)",
+          "oklch(83.57% 0.0653 164.23)",
+          "oklch(95.00% 0.0653 164.23)"
+        ]
+      },
+      "light-on-green": {
+        "role": "primary",
+        "displayName": "Light Signal Green Foreground",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "light-sage": {
+        "role": "neutral",
+        "displayName": "Light Quiet Plate",
+        "tonalRamp": [
+          "oklch(15.00% 0.0130 141.81)",
+          "oklch(26.43% 0.0130 141.81)",
+          "oklch(37.86% 0.0130 141.81)",
+          "oklch(49.29% 0.0130 141.81)",
+          "oklch(60.71% 0.0130 141.81)",
+          "oklch(72.14% 0.0130 141.81)",
+          "oklch(83.57% 0.0130 141.81)",
+          "oklch(95.00% 0.0130 141.81)"
+        ]
+      },
+      "light-line": {
+        "role": "neutral",
+        "displayName": "Light Divider",
+        "tonalRamp": [
+          "oklch(15.00% 0.0170 137.03)",
+          "oklch(26.43% 0.0170 137.03)",
+          "oklch(37.86% 0.0170 137.03)",
+          "oklch(49.29% 0.0170 137.03)",
+          "oklch(60.71% 0.0170 137.03)",
+          "oklch(72.14% 0.0170 137.03)",
+          "oklch(83.57% 0.0170 137.03)",
+          "oklch(95.00% 0.0170 137.03)"
+        ]
+      },
+      "light-accent-bg": {
+        "role": "secondary",
+        "displayName": "Light Caution Plate",
+        "tonalRamp": [
+          "oklch(15.00% 0.0261 82.39)",
+          "oklch(26.43% 0.0261 82.39)",
+          "oklch(37.86% 0.0261 82.39)",
+          "oklch(49.29% 0.0261 82.39)",
+          "oklch(60.71% 0.0261 82.39)",
+          "oklch(72.14% 0.0261 82.39)",
+          "oklch(83.57% 0.0261 82.39)",
+          "oklch(95.00% 0.0261 82.39)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Keyboard Amber",
+        "tonalRamp": [
+          "oklch(15.00% 0.1174 68.15)",
+          "oklch(26.43% 0.1174 68.15)",
+          "oklch(37.86% 0.1174 68.15)",
+          "oklch(49.29% 0.1174 68.15)",
+          "oklch(60.71% 0.1174 68.15)",
+          "oklch(72.14% 0.1174 68.15)",
+          "oklch(83.57% 0.1174 68.15)",
+          "oklch(95.00% 0.1174 68.15)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Figtree page titles; mobile sizes override the fluid desktop role."
+      },
+      "preview-title": {
+        "displayName": "Preview title",
+        "purpose": "Figtree heading in the interactive reduction preview."
+      },
+      "headline": {
+        "displayName": "Section headline",
+        "purpose": "Lesson h2 headings inherit the body family."
+      },
+      "title": {
+        "displayName": "Subsection title",
+        "purpose": "Default h3 headings in the body family."
+      },
+      "body": {
+        "displayName": "Interface body",
+        "purpose": "Default interface text and inherited family."
+      },
+      "reading": {
+        "displayName": "Lesson reading",
+        "purpose": "Article paragraphs with additional line spacing."
+      },
+      "label": {
+        "displayName": "Functional label",
+        "purpose": "Navigation and supporting labels; metadata has smaller local variants."
+      },
+      "math": {
+        "displayName": "HTML mathematics",
+        "purpose": "Inline equations and fractions; SVG mathematics uses Cambria, Georgia, serif."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-segment",
+        "value": "0 2px 4px #00000010",
+        "purpose": "The active example selector."
+      },
+      {
+        "name": "search-dialog",
+        "value": "0 18px 60px #00000040",
+        "purpose": "Lift the native modal above the reading plane."
+      },
+      {
+        "name": "toast",
+        "value": "0 6px 20px #00000040",
+        "purpose": "Temporary local action feedback."
+      },
+      {
+        "name": "mobile-drawer",
+        "value": "8px 0 30px #00000026",
+        "purpose": "Separate the open mobile rail from the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "local-progress",
+        "value": "width .3s ease-out",
+        "purpose": "Show a change in completed lesson sections."
+      },
+      {
+        "name": "signal-emphasis",
+        "value": "signal-emphasis .4s ease-out",
+        "purpose": "Active SVG block stroke changes from 3.5 to 1.7."
+      },
+      {
+        "name": "mobile-drawer",
+        "value": "transform .2s ease-out, visibility .2s",
+        "purpose": "Open and close the subject rail."
+      },
+      {
+        "name": "toast",
+        "value": "opacity .2s ease, transform .2s ease",
+        "purpose": "Fade and move temporary action feedback."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition:none!important; animation:none!important; scroll-behavior:auto",
+        "purpose": "Applied under prefers-reduced-motion:reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min",
+        "value": "1600px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1180px"
+      },
+      {
+        "name": "stacked-content-max",
+        "value": "900px"
+      },
+      {
+        "name": "navigation-drawer-max",
+        "value": "760px"
+      },
+      {
+        "name": "small-mobile-max",
+        "value": "450px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a lesson, walkthrough, or quiz.",
+      "html": "<button class=\"ds-primary\">Next step<svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;min-height:44px;border:0;border-radius:7px;text-decoration:none;font:600 14px/1.4 'Segoe UI',sans-serif;cursor:pointer;background:var(--green,#b6d49c);color:var(--on-green,#172011)}.ds-primary:hover{background:var(--green-hover,#cbe5b2)}.ds-primary:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}.ds-primary:disabled{opacity:.45;cursor:default}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A supporting action such as returning to the previous step or exporting notes.",
+      "html": "<button class=\"ds-secondary\">Previous step</button>",
+      "css": ".ds-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;min-height:44px;border:0;border-radius:7px;text-decoration:none;font:600 14px/1.4 'Segoe UI',sans-serif;cursor:pointer;background:var(--surface,#141414);color:var(--ink,#e8e8e4);border:1px solid #51564a}.ds-secondary:hover{background:var(--sage,#191919)}.ds-secondary:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}.ds-secondary:disabled{opacity:.45;cursor:default}:host-context([data-theme=light]) .ds-secondary{border-color:#cdd8c9}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "A quiet supporting link or action within the study flow.",
+      "html": "<a class=\"ds-text\" href=\"#reference\">Review this rule<svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-text{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;min-height:44px;border:0;border-radius:7px;text-decoration:none;font:600 14px/1.4 'Segoe UI',sans-serif;cursor:pointer;padding-inline:4px;background:transparent;color:var(--green,#b6d49c)}.ds-text:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}"
+    },
+    {
+      "name": "Reference Search",
+      "kind": "input",
+      "refersTo": "reference-search",
+      "description": "Filter the visible reduction-rule navigation on wider screens.",
+      "html": "<input class=\"ds-reference-search\" type=\"search\" aria-label=\"Filter reduction rules\" placeholder=\"Find a rule…\">",
+      "css": ".ds-reference-search{width:100%;border:1px solid #526948;padding:10px 13px;border-radius:7px;margin-bottom:18px;color:var(--ink,#e8e8e4);background:var(--surface,#141414);font:15px/1.6 'Segoe UI',sans-serif;caret-color:var(--green,#b6d49c)}.ds-reference-search:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}:host-context([data-theme=light]) .ds-reference-search{border-color:#ccd8c4;background:white}"
+    },
+    {
+      "name": "Study Mode Tabs",
+      "kind": "nav",
+      "description": "Persistent navigation between reading, the lab, practice, and quick reference.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Study modes\"><a class=\"ds-tab ds-active\" href=\"#lesson\" aria-current=\"page\">Lesson</a><a class=\"ds-tab\" href=\"#lab\">Reduction lab</a><a class=\"ds-tab\" href=\"#quiz\">Practice quiz</a><a class=\"ds-tab\" href=\"#reference\">Quick reference</a></nav>",
+      "css": ".ds-tabs{display:flex;gap:31px;border-bottom:1px solid var(--line,#30312d);overflow-x:auto}.ds-tab{padding:15px 0 13px;text-decoration:none;font:13px/1.6 'Segoe UI',sans-serif;color:var(--muted,#b4b5ae);border-bottom:2px solid transparent;white-space:nowrap}.ds-tab.ds-active{border-bottom-color:var(--green,#b6d49c);color:var(--green,#b6d49c);font-weight:600}.ds-tab:hover{color:var(--green,#b6d49c)}.ds-tab:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}"
+    },
+    {
+      "name": "Equation Panel",
+      "kind": "card",
+      "refersTo": "equation-panel",
+      "description": "A flat surface that gives a signal equation room to be read.",
+      "html": "<div class=\"ds-equation\"><span class=\"ds-math\">T(s) = <span class=\"ds-fraction\"><span>Y(s)</span><span>R(s)</span></span></span><p class=\"ds-caption\">Overall transfer function = output ÷ input</p></div>",
+      "css": ".ds-equation{padding:24px 15px;background:var(--surface,#141414);color:var(--ink,#e8e8e4);border:1px solid var(--line,#30312d);border-radius:10px;text-align:center;font-size:21px;overflow-x:auto}.ds-math{font-family:Cambria,'Times New Roman',serif;font-size:1.2em;font-variant-numeric:lining-nums;letter-spacing:.015em}.ds-fraction{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.45;margin:0 5px}.ds-fraction>:first-child{border-bottom:1px solid currentColor;padding:0 10px 3px}.ds-fraction>:last-child{padding:3px 10px 0}.ds-caption{font:11px/1.6 'Segoe UI',sans-serif;color:var(--muted,#b4b5ae);margin:12px auto 0}"
+    },
+    {
+      "name": "Practice Answer",
+      "kind": "button",
+      "refersTo": "quiz-answer",
+      "description": "A large answer row with a letter marker; checked answers also display text status.",
+      "html": "<button class=\"ds-answer\" aria-pressed=\"false\"><span class=\"ds-answer-letter\">A</span><span>G / (1 + GH)</span></button>",
+      "css": ".ds-answer{text-align:left;display:flex;gap:15px;align-items:center;padding:15px 18px;min-height:58px;width:100%;border:1px solid #506542;background:var(--surface,#141414);color:var(--ink,#e8e8e4);border-radius:9px;font:14px/1.6 'Segoe UI',sans-serif;cursor:pointer}.ds-answer-letter{width:26px;height:26px;border:1px solid #5b714d;border-radius:5px;display:flex;align-items:center;justify-content:center;color:var(--muted,#b4b5ae);font-size:11px;flex:none}.ds-answer:hover:not(:disabled){background:var(--sage,#191919);border-color:#87a177}.ds-answer:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}.ds-answer[aria-pressed=true],.ds-answer.ds-correct{background:#242d1f;border-color:#a7c687}.ds-answer.ds-incorrect{background:#3c2c25;border-color:#bf8f76}.ds-answer-status{margin-left:auto;font-size:11px;font-weight:600}:host-context([data-theme=light]) .ds-answer{border-color:#d3decc}:host-context([data-theme=light]) .ds-answer-letter{border-color:#d1ddc9}:host-context([data-theme=light]) .ds-answer[aria-pressed=true]{background:#e8efdf;border-color:#74945b}:host-context([data-theme=light]) .ds-answer.ds-correct{border-color:#6a8b54;background:#eaf2e3}:host-context([data-theme=light]) .ds-answer.ds-incorrect{border-color:#bd7d6c;background:#fcf0eb}"
+    },
+    {
+      "name": "Example Selector",
+      "kind": "nav",
+      "description": "A compact segmented control for switching between the warm-up and lecture walkthrough.",
+      "html": "<nav class=\"ds-segmented\" aria-label=\"Choose example\"><a class=\"ds-segment ds-active\" href=\"#lab/simple\" aria-current=\"page\">Warm-up</a><a class=\"ds-segment\" href=\"#lab/lecture\">Lecture example</a></nav>",
+      "css": ".ds-segmented{display:inline-flex;gap:3px;padding:4px;background:#191b18;border-radius:8px}.ds-segment{padding:9px 14px;border-radius:5px;font:12px/1.6 'Segoe UI',sans-serif;text-decoration:none;color:var(--muted,#b4b5ae)}.ds-segment.ds-active{background:var(--surface,#141414);color:var(--green,#b6d49c);box-shadow:0 2px 4px #00000010;font-weight:600}.ds-segment:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}:host-context([data-theme=light]) .ds-segmented{background:#edf2e8}"
+    },
+    {
+      "name": "Signal Figure",
+      "kind": "custom",
+      "description": "The reference figure's mathematical labeling, outlined transfer block, and directional wires.",
+      "html": "<figure class=\"ds-rule-figure\" tabindex=\"0\" aria-label=\"Cascade signal diagram\"><figcaption>Original</figcaption><svg class=\"ds-signal\" viewBox=\"0 0 440 130\" role=\"img\" aria-label=\"R passes through G to produce Y\"><defs><marker id=\"ds-wire-arrow\" viewBox=\"0 0 7 7\" refX=\"6.5\" refY=\"3.5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L7 3.5L0 7z\" fill=\"context-stroke\"/></marker></defs><path class=\"ds-wire\" d=\"M45 65H155M285 65H395\" marker-end=\"url(#ds-wire-arrow)\"/><g class=\"ds-block\"><rect x=\"155\" y=\"35\" width=\"130\" height=\"60\" rx=\"7\"/><text x=\"220\" y=\"73\" text-anchor=\"middle\" font-size=\"23\">G(s)</text></g><text x=\"45\" y=\"47\" font-size=\"18\">R(s)</text><text x=\"355\" y=\"47\" font-size=\"18\">Y(s)</text></svg></figure>",
+      "css": ".ds-rule-figure{background:#191b18;border-radius:10px;padding:14px 10px 5px;margin:0;color:#a6afa0;overflow-x:auto}.ds-rule-figure figcaption{font:10px/1.6 'Segoe UI',sans-serif;color:var(--muted,#b4b5ae);padding-left:8px}.ds-signal{display:block;width:100%;height:auto;overflow:visible}.ds-signal text{fill:#dde2d5;font-family:Cambria,Georgia,serif}.ds-wire{fill:none;stroke:#a6afa0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-block rect{fill:#161815;stroke:#87917f;stroke-width:1.5}.ds-rule-figure:focus-visible{outline:3px solid #b77a2e;outline-offset:4px;}:host-context([data-theme=light]) .ds-rule-figure{background:#f0f4ec;color:#65826b}:host-context([data-theme=light]) .ds-signal text{fill:#294e3b}:host-context([data-theme=light]) .ds-wire{stroke:#65826b}:host-context([data-theme=light]) .ds-block rect{fill:#fff;stroke:#8ba28a}@media(max-width:450px){.ds-signal{min-width:440px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Signal Atlas",
+    "overview": "SchoolNotes uses the clarity of a mathematical atlas: readable lesson columns, precise diagrams, and equations that stay beside the reasoning. The visual language supports a growing subject library; the current block diagram lesson supplies the first complete expression.\n\nBlack and charcoal are the default canvas, with green reserved for actions, progress, and signal emphasis. Light mode uses white paper and pale sage figure plates. The implemented world adapts the original forest-ink direction to the user's explicit black-dark-mode preference.",
+    "keyCharacteristics": [
+      "Clear reading hierarchy with a persistent subject rail on large screens.",
+      "Flat paper and figure plates, quiet borders, and restrained green accents.",
+      "Serif mathematics, labeled SVG signals, and explicit scroll cues for wide diagrams.",
+      "Useful controls with visible keyboard focus and reduced-motion support."
+    ],
+    "rules": [
+      {
+        "name": "The Black Canvas Rule",
+        "body": "Keep dark page, surface, rail, and general figure-plate tokens black or charcoal. Use green to communicate action or signal state rather than tinting the whole page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Equation Companion Rule",
+        "body": "Keep mathematical notation visually distinct from prose and show the signal equation alongside the diagram or explanation it supports.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reading Plane Rule",
+        "body": "Keep article and diagram panels flat so equations and signal paths carry the visual attention.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep black and charcoal as the dark reading canvas and retain the light-theme counterpart.",
+      "Do reuse the subject rail, study tabs, reading rhythm, and equation treatment for new subjects.",
+      "Do preserve arrow direction, junction signs, labels, and equations as mathematical content.",
+      "Do keep wide diagrams legible in a horizontal scroll region with a visible cue and keyboard focus.",
+      "Do respect reduced-motion preferences; the stylesheet removes transitions and animations when requested."
+    ],
+    "donts": [
+      "Don't turn dark-mode page surfaces into a green-tinted canvas.",
+      "Don't shrink a complex topology until its labels or summing signs become unreadable.",
+      "Don't rely on color alone to communicate quiz results or diagram meaning.",
+      "Don't add decorative shadows to the flat article and figure planes."
+    ]
+  }
+}

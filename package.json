@@ -1,0 +1,14 @@
+{
+  "name": "schoolnotes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A shared study wiki with visual Feedback and Control lessons.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs --production",
+    "test": "node --test"
+  }
+}
